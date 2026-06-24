@@ -1,0 +1,873 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actividad 3</title>
+    
+    <!-- Google Fonts: Outfit (Títulos de lujo) y Plus Jakarta Sans (Texto altamente legible) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS para maquetación modular responsiva -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome para iconografía corporativa de alta calidad -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            primario: '#D36B54', // Terracota / Cobre Premium (Acento Editorial)
+                            oscuro: '#A94A33',   // Óxido elegante
+                            carbon: '#2B1B15',   // Gris carbón cálido (muy oscuro)
+                            textoSuave: '#8E7568', // Café suave para descripciones
+                            cremaFondo: '#FAF6F0', // Fondo de pantalla cálido
+                            cremaSecundario: '#F3EAE1', // Separadores y bordes
+                            blancoFiel: '#FDFDFB', // Fondo de tarjetas
+                            grisMenu: '#FAF5EF',   // Fondo de la barra lateral
+                            resaltado: '#D4A373'  // Dorado sutil de acento
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        outfit: ['Outfit', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'premium': '0 20px 40px -15px rgba(169, 74, 51, 0.08), 0 15px 30px -10px rgba(43, 27, 21, 0.04)',
+                        'hover-card': '0 30px 60px -15px rgba(169, 74, 51, 0.15), 0 20px 40px -10px rgba(43, 27, 21, 0.06)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style type="text/css">
+        /* Transiciones fluidas de hardware para submenús y modales */
+        .submenu-transition {
+            transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease-in-out;
+        }
+        
+        .backdrop-blur-premium {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* Ocultar scrollbar de navegadores pero mantener funcionalidad */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF6F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D36B54;
+            border-radius: 99px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #A94A33;
+        }
+
+        /* Animación de entrada de contenido */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Estilos de bordes punteados y de diseño de la plantilla Editorial */
+        .border-editorial {
+            border-bottom: 2px solid #EFE5DB;
+        }
+        .border-vertical-editorial {
+            border-left: 1px solid rgba(211, 107, 84, 0.15);
+        }
+
+        /* Rotación sutil para los openers de submenú */
+        .rotate-icon {
+            transition: transform 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-brand-cremaFondo to-brand-cremaSecundario font-sans text-brand-carbon min-h-screen p-3 sm:p-6 md:p-10 flex flex-col items-center justify-center">
+
+    <div id="contenedor" class="w-full max-w-[1200px] bg-brand-blancoFiel border border-brand-primario/15 rounded-[32px] shadow-premium overflow-hidden flex flex-col transition-all duration-500">
+        
+        <!-- CABECERA PREMIUM EDITORIAL (Header estilo HTML5 UP) -->
+        <header id="encabezado" class="bg-gradient-to-r from-brand-carbon to-[#3E2B22] text-brand-blancoFiel text-center py-12 px-6 relative overflow-hidden border-b border-brand-primario/10">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_70%_120%,rgba(211,107,84,0.22),transparent)] pointer-events-none"></div>
+            <div class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none opacity-40"></div>
+           
+            <h1 class="font-outfit font-black text-3xl sm:text-4xl md:text-5xl tracking-[4px] uppercase drop-shadow-sm text-transparent bg-clip-text bg-gradient-to-r from-brand-blancoFiel via-[#FDF5ED] to-[#E3CBB3]">
+                RENTA DE AUTOS COLOMBIA
+            </h1>
+            <p class="mt-4 text-[10px] sm:text-xs tracking-[4px] uppercase font-bold text-brand-textoSuave max-w-xl mx-auto border-t border-brand-primario/20 pt-4">
+                Autos comodos - Seguro incluido
+            </p>
+        </header>
+
+        <!-- ESTRUCTURA PRINCIPAL DE LA PAGINA (Two Columns Layout similar a Editorial) -->
+        <div id="cuerpo-pagina" class="flex flex-col lg:flex-row min-h-[620px]">
+            
+            <!-- PANEL LATERAL DE NAVEGACIÓN (Sidebar) -->
+            <aside id="menu-sitio" class="w-full lg:w-[28%] bg-brand-grisMenu p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-brand-primario/10 flex flex-col justify-between">
+                <div>
+                    <!-- Encabezado de Navegación Móvil / Desktop -->
+                    <div class="flex items-center justify-between pb-4 mb-6 border-b border-brand-cremaSecundario">
+                        <h3 class="font-outfit text-[11px] font-black text-brand-carbon/70 tracking-[2px] uppercase">
+                            MENÚ DEL SITIO
+                        </h3>
+						
+                        <!-- Botón de Menú para Celulares (Visible solo en móvil) -->
+                        <button onclick="toggleMenuMovil()" class="lg:hidden text-brand-primario p-2 rounded-lg hover:bg-brand-cremaSecundario/50 transition-colors">
+                            <i id="icono-menu-movil" class="fa-solid fa-bars text-lg"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- Enlaces de Navegación (Estilo Editorial con Openers para Submenú) -->
+                    <nav id="navegacion-principal" class="hidden lg:flex flex-col gap-2">
+                        <!-- Enlace Inicio -->
+                        <button onclick="navegarA('inicio')" id="btn-inicio" class="menu-btn w-full text-left font-bold text-xs tracking-wider uppercase py-3.5 px-5 rounded-xl transition-all duration-300 flex items-center gap-4 bg-gradient-to-r from-brand-primario to-brand-oscuro text-brand-blancoFiel shadow-lg shadow-brand-primario/25">
+                            <span class="w-8 h-8 rounded-lg bg-brand-blancoFiel/15 flex items-center justify-center text-xs">
+                                <i class="fa-solid fa-hotel"></i>
+                            </span>
+                            Página Principal
+                        </button>
+                        
+                        <!-- Enlace Autos -->
+                        <button onclick="navegarA('autos')" id="btn-autos" class="menu-btn w-full text-left font-bold text-xs tracking-wider uppercase py-3.5 px-5 rounded-xl transition-all duration-300 flex items-center gap-4 text-brand-textoSuave hover:bg-brand-cremaSecundario/60 hover:text-brand-oscuro">
+                            <span class="w-8 h-8 rounded-lg bg-brand-primario/5 text-brand-primario flex items-center justify-center text-xs">
+                                <i class="fa-solid fa-car-side"></i>
+                            </span>
+                            Autos Disponibles
+                        </button>
+                        
+                        <!-- Contenedor del Menú Desplegable de Servicios (Opener estético de Editorial) -->
+                        <div class="relative w-full">
+                            <button onclick="toggleSubmenu()" id="btn-servicios" class="menu-btn w-full text-left font-bold text-xs tracking-wider uppercase py-3.5 px-5 rounded-xl transition-all duration-300 flex items-center justify-between text-brand-textoSuave hover:bg-brand-cremaSecundario/60 hover:text-brand-oscuro">
+                                <span class="flex items-center gap-4">
+                                    <span class="w-8 h-8 rounded-lg bg-brand-primario/5 text-brand-primario flex items-center justify-center text-xs">
+                                        <i class="fa-solid fa-sliders-h"></i>
+                                    </span>
+                                    Servicios Técnicos
+                                </span>
+                                <i id="flecha-submenu" class="fa-solid fa-chevron-down text-[10px] transition-transform duration-300 mr-2"></i>
+                            </button>
+                            
+                            <!-- Submenú desplegable suave -->
+                            <ul id="submenu-servicios" class="submenu-transition max-h-0 opacity-0 overflow-hidden pl-14 flex flex-col gap-1 bg-brand-cremaSecundario/15 rounded-b-xl border-l-2 border-brand-primario/10 ml-4 mt-1">
+                                <li>
+                                    <button onclick="navegarA('mantenimiento')" id="btn-mantenimiento" class="sub-menu-btn w-full text-left py-2.5 px-3 text-[10.5px] font-bold tracking-wide uppercase text-brand-textoSuave hover:text-brand-primario transition-all flex items-center gap-2">
+                                        <i class="fa-solid fa-circle-nodes text-[8px] opacity-60"></i> Mantenimiento
+                                    </button>
+                                </li>
+                                <li>
+                                    <button onclick="navegarA('montallantas')" id="btn-montallantas" class="sub-menu-btn w-full text-left py-2.5 px-3 text-[10.5px] font-bold tracking-wide uppercase text-brand-textoSuave hover:text-brand-primario transition-all flex items-center gap-2">
+                                        <i class="fa-solid fa-circle-notch text-[8px] opacity-60"></i> Montallantas
+                                    </button>
+                                </li>
+                                <li>
+                                    <button onclick="navegarA('alineacion')" id="btn-alineacion" class="sub-menu-btn w-full text-left py-2.5 px-3 text-[10.5px] font-bold tracking-wide uppercase text-brand-textoSuave hover:text-brand-primario transition-all flex items-center gap-2">
+                                        <i class="fa-solid fa-arrows-spin text-[8px] opacity-60"></i> Alineación 3D
+                                    </button>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <!-- Enlace Contacto -->
+                        <button onclick="navegarA('contacto')" id="btn-contacto" class="menu-btn w-full text-left font-bold text-xs tracking-wider uppercase py-3.5 px-5 rounded-xl transition-all duration-300 flex items-center gap-4 text-brand-textoSuave hover:bg-brand-cremaSecundario/60 hover:text-brand-oscuro">
+                            <span class="w-8 h-8 rounded-lg bg-brand-primario/5 text-brand-primario flex items-center justify-center text-xs">
+                                <i class="fa-solid fa-calendar-check"></i>
+                            </span>
+                            Reservas & Contacto
+                        </button>
+                    </nav>
+                </div>
+                
+                <!-- Soporte y Confianza (Get in touch del Sidebar) -->
+                <div class="mt-8 pt-6 border-t border-brand-cremaSecundario hidden lg:block">
+                    <div class="bg-gradient-to-br from-brand-blancoFiel to-brand-cremaFondo p-5 rounded-2xl border border-brand-primario/10 text-center relative overflow-hidden">
+                        <div class="absolute -right-6 -bottom-6 w-16 h-16 rounded-full bg-brand-primario/5"></div>
+                        <p class="text-[9px] uppercase font-black tracking-[2px] text-brand-textoSuave">Soporte Inmediato</p>
+                        <p class="text-xs font-black mt-1 text-brand-primario flex items-center justify-center gap-1">
+                            <i class="fa-solid fa-phone"></i> +57 313 4240 399
+                        </p>
+                        <p class="text-[9px] text-brand-textoSuave/80 mt-1">Atención 24 horas en aeropuertos</p>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- ÁREA DE CONTENIDO DINÁMICO (SPA) -->
+            <main id="contenido" class="w-full lg:w-[72%] p-6 sm:p-10 md:p-12 flex flex-col justify-between bg-brand-blancoFiel">
+                
+                <!-- ==================== SECCIÓN 1: INICIO (Banner estilo HTML5 UP) ==================== -->
+                <section id="vista-inicio" class="vista-seccion animate-fade-in space-y-8">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-brand-primario/10 pb-5">
+                        <div>
+                            <span class="text-brand-primario font-bold text-xs tracking-[3px] uppercase block mb-1">nuestro Portal</span>
+                            <h2 class="font-outfit font-extrabold text-2xl sm:text-3xl text-brand-carbon">
+                              Bienvenido a Rentas Rápidas
+                          </h2>
+                        </div>
+                        <div class="mt-3 md:mt-0 flex gap-2">
+                            <span class="inline-flex items-center gap-1 bg-green-50 text-green-700 text-[10px] font-bold px-3 py-1 rounded-full border border-green-200">
+                                <span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span> Operativo en Medellín
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                        <div class="space-y-4 text-brand-textoSuave text-sm leading-relaxed">
+                            <p> Usted ha ingresado al portal oficial de selección de autos de RENTA DE AUTOS COLOMBIA. Nos complace presentarle nuestro inventario de autos para que pueda escoger la mejor opción. </p>
+                            <p>Nuestra plataforma está pensada para ofrecer una experiencia intuitiva a nuestros clientes que buscan alquilar un auto de la manera más rápida, cómoda y segura posible&nbsp;</p>
+<p>
+                Explore nuestra oferta de vehículos seleccionando la pestaña de Autos en nuestro menú de navegación a la izquierda.
+                            </p>
+                      </div>
+                        <div class="relative rounded-2xl overflow-hidden aspect-[4/3] shadow-premium group">
+							<img src="Imagenes/rojo.jpg" alt="Mercedes">
+							<div class="absolute inset-0 bg-gradient-to-t from-brand-carbon/70 via-transparent to-transparent flex flex-col justify-end p-5">
+                                <span class="bg-brand-primario text-brand-blancoFiel font-bold text-[9px] uppercase tracking-[2px] self-start px-2 py-0.5 rounded mb-1">Flota Modelo 2026</span>
+                          <h4 class="text-brand-blancoFiel font-outfit font-bold text-sm">Disponibilidad Inmediata sin Trámites Complejos</h4>
+                      </div>
+                  </div>
+                    </div>
+
+                    <!-- Enlaces rápidos premium en cuadrícula (Features al estilo Editorial) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+                        <div onclick="navegarA('autos')" class="bg-brand-grisMenu p-5 rounded-2xl border border-brand-primario/5 hover:border-brand-primario/35 transition-all duration-300 cursor-pointer group flex items-start gap-4">
+                            <div class="bg-brand-primario/10 p-3 rounded-xl group-hover:bg-brand-primario text-brand-primario group-hover:text-brand-blancoFiel transition-colors shadow-sm">
+                                <i class="fa-solid fa-car text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-outfit font-extrabold text-xs text-brand-carbon uppercase tracking-wider">Ver Autos de Lujo</h4>
+                                <p class="text-xs text-brand-textoSuave mt-1.5">Modelos deportivos, SUV y convertibles.</p>
+                            </div>
+                        </div>
+                        
+                        <div onclick="navegarA('mantenimiento')" class="bg-brand-grisMenu p-5 rounded-2xl border border-brand-primario/5 hover:border-brand-primario/35 transition-all duration-300 cursor-pointer group flex items-start gap-4">
+                            <div class="bg-brand-primario/10 p-3 rounded-xl group-hover:bg-brand-primario text-brand-primario group-hover:text-brand-blancoFiel transition-colors shadow-sm">
+                                <i class="fa-solid fa-screwdriver-wrench text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-outfit font-extrabold text-xs text-brand-carbon uppercase tracking-wider">Servicio Técnico 3D</h4>
+                                <p class="text-xs text-brand-textoSuave mt-1.5">Mantenimiento, llantas y calibración.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== SECCIÓN 2: AUTOS (Catálogo Premium) ==================== -->
+                <section id="vista-autos" class="vista-seccion hidden animate-fade-in space-y-8">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-brand-primario/10 pb-5">
+                        <div>
+                            <span class="text-brand-primario font-bold text-xs tracking-[3px] uppercase block mb-1">Catálogo Exclusivo</span>
+                            <h2 class="font-outfit font-extrabold text-2xl sm:text-3xl text-brand-carbon">
+                                Flota Disponible
+                            </h2>
+                        </div>
+                        <p class="text-[10px] text-brand-textoSuave max-w-xs md:text-right mt-2 md:mt-0">
+                            <i class="fa-solid fa-circle-info text-brand-primario mr-1"></i> Pulsa en cualquier auto para abrir el visor técnico y reservar.
+                        </p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                        
+                        <!-- Tarjeta Mercedes CLA 180 -->
+                        <div id="card-mercedes" class="bg-brand-blancoFiel border border-brand-primario/10 hover:border-brand-primario/30 rounded-2xl p-4 shadow-sm hover:shadow-premium transition-all duration-300 flex flex-col justify-between group">
+                            <div onclick="abrirZoom('card-mercedes', 'Imagenes/Mercedes.jpg', 'Mercedes Benz CLA 180', '2026', '$550.000 COP', 'Blanco Glaciar')" class="bg-gradient-to-br from-brand-blancoFiel to-brand-cremaSecundario rounded-xl h-44 flex items-center justify-center overflow-hidden border border-brand-primario/5 cursor-pointer relative">
+								<img src="Imagenes/Mercedes.jpg" alt="Mercedes">
+                              
+                                <div class="absolute inset-0 bg-brand-carbon/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                    <span class="bg-brand-blancoFiel/90 backdrop-blur-sm text-brand-carbon font-extrabold text-xs py-2.5 px-5 rounded-xl shadow-lg flex items-center gap-2">
+                                        <i class="fa-solid fa-magnifying-glass-plus"></i> Detalles Técnicos
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <div class="flex items-center justify-between border-b-2 border-brand-cremaSecundario pb-2 mb-3">
+                                    <h3 class="font-outfit font-extrabold text-base text-brand-carbon">
+                                        Mercedes Benz CLA 180
+                                    </h3>
+                                    <span class="bg-brand-primario/10 text-brand-primario font-extrabold text-[9px] px-2 py-0.5 rounded">2026</span>
+                                </div>
+                                <ul class="space-y-1.5 text-xs text-brand-textoSuave">
+                                    <li class="flex justify-between"><strong>Tipo:</strong> <span>Sedán Premium</span></li>
+                                    <li class="flex justify-between"><strong>Precio:</strong> <span class="font-extrabold text-brand-primario">$550.000 / día</span></li>
+                                    <li class="flex justify-between"><strong>Transmisión:</strong> <span>Automática DCT</span></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Tarjeta BMW X4 -->
+                        <div id="card-bmw" class="bg-brand-blancoFiel border border-brand-primario/10 hover:border-brand-primario/30 rounded-2xl p-4 shadow-sm hover:shadow-premium transition-all duration-300 flex flex-col justify-between group">
+                            <div onclick="abrirZoom('card-bmw', 'Imagenes/BMW.jpg', 'BMW X4 M40i', '2025 X4', '$600.000 COP', 'Gris Plata')" class="bg-gradient-to-br from-brand-blancoFiel to-brand-cremaSecundario rounded-xl h-44 flex items-center justify-center overflow-hidden border border-brand-primario/5 cursor-pointer relative">
+								<img src="Imagenes/BMW.jpg" alt="BMW">
+                                
+                                <div class="absolute inset-0 bg-brand-carbon/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                    <span class="bg-brand-blancoFiel/90 backdrop-blur-sm text-brand-carbon font-extrabold text-xs py-2.5 px-5 rounded-xl shadow-lg flex items-center gap-2">
+                                        <i class="fa-solid fa-magnifying-glass-plus"></i> Detalles Técnicos
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <div class="flex items-center justify-between border-b-2 border-brand-cremaSecundario pb-2 mb-3">
+                                    <h3 class="font-outfit font-extrabold text-base text-brand-carbon">
+                                        BMW X4 M40i
+                                    </h3>
+                                    <span class="bg-brand-primario/10 text-brand-primario font-extrabold text-[9px] px-2 py-0.5 rounded">2025</span>
+                                </div>
+                                <ul class="space-y-1.5 text-xs text-brand-textoSuave">
+                                    <li class="flex justify-between"><strong>Tipo:</strong> <span>Sport Coupé SUV</span></li>
+                                    <li class="flex justify-between"><strong>Precio:</strong> <span class="font-extrabold text-brand-primario">$600.000 / día</span></li>
+                                    <li class="flex justify-between"><strong>Transmisión:</strong> <span>Secuencial M-Steptronic</span></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Tarjeta Toyota Prado -->
+                        <div id="card-toyota" class="bg-brand-blancoFiel border border-brand-primario/10 hover:border-brand-primario/30 rounded-2xl p-4 shadow-sm hover:shadow-premium transition-all duration-300 flex flex-col justify-between group">
+                            <div onclick="abrirZoom('card-toyota', 'Imagenes/Toyota.jpg', 'Toyota Prado TXL', '2025 TXL', '$780.000 COP', 'Blanco Perla')" class="bg-gradient-to-br from-brand-blancoFiel to-brand-cremaSecundario rounded-xl h-44 flex items-center justify-center overflow-hidden border border-brand-primario/5 cursor-pointer relative">
+								<img src="Imagenes/Toyota.jpg" alt="Toyota">
+                                
+                                <div class="absolute inset-0 bg-brand-carbon/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                    <span class="bg-brand-blancoFiel/90 backdrop-blur-sm text-brand-carbon font-extrabold text-xs py-2.5 px-5 rounded-xl shadow-lg flex items-center gap-2">
+                                        <i class="fa-solid fa-magnifying-glass-plus"></i> Detalles Técnicos
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <div class="flex items-center justify-between border-b-2 border-brand-cremaSecundario pb-2 mb-3">
+                                    <h3 class="font-outfit font-extrabold text-base text-brand-carbon">
+                                        Toyota Prado TXL
+                                    </h3>
+                                    <span class="bg-brand-primario/10 text-brand-primario font-extrabold text-[9px] px-2 py-0.5 rounded">2025</span>
+                                </div>
+                                <ul class="space-y-1.5 text-xs text-brand-textoSuave">
+                                    <li class="flex justify-between"><strong>Tipo:</strong> <span>Todoterreno 4x4</span></li>
+                                    <li class="flex justify-between"><strong>Precio:</strong> <span class="font-extrabold text-brand-primario">$780.000 / día</span></li>
+                                    <li class="flex justify-between"><strong>Transmisión:</strong> <span>Automática 4WD</span></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- ==================== SECCIÓN 3: MANTENIMIENTO ==================== -->
+                <section id="vista-mantenimiento" class="vista-seccion hidden animate-fade-in space-y-8">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-brand-primario/10 pb-5">
+                        <div>
+                            <span class="text-brand-primario font-bold text-xs tracking-[3px] uppercase block mb-1">Asistencia de Precisión</span>
+                            <h2 class="font-outfit font-extrabold text-2xl sm:text-3xl text-brand-carbon">
+                                Mantenimiento Técnico de Precisión
+                            </h2>
+                        </div>
+                    </div>
+                    
+                    <p class="text-brand-textoSuave text-sm leading-relaxed max-w-3xl">
+                        Un cuidado preventivo óptimo y riguroso no solo previene fallas imprevistas, sino que garantiza que los parámetros dinámicos de fábrica sigan vigentes. Disponemos de personal especializado y tecnología OBD-II de lectura directa multimarca.
+                    </p>
+
+                    <div class="bg-gradient-to-br from-brand-grisMenu to-brand-cremaSecundario/40 border-l-4 border-brand-primario p-6 sm:p-8 rounded-r-2xl shadow-inner space-y-6">
+                        <h3 class="font-outfit font-bold text-lg text-brand-carbon flex items-center gap-2">
+                            <i class="fa-solid fa-list-check text-brand-primario"></i> Procedimientos Autorizados en Taller:
+                        </h3>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs sm:text-sm text-brand-textoSuave">
+                            <div class="bg-brand-blancoFiel p-4 rounded-xl border border-brand-primario/5">
+                                <h4 class="font-outfit font-black text-xs text-brand-carbon mb-2 uppercase tracking-wide">
+                                    Lubricación Integral de Motor
+                                </h4>
+                                <p class="leading-relaxed">Cambio de aceites sintéticos certificados de marcas líderes y reemplazo de la red de filtración original (aire, cabina y fluidos).</p>
+                            </div>
+                            <div class="bg-brand-blancoFiel p-4 rounded-xl border border-brand-primario/5">
+                                <h4 class="font-outfit font-black text-xs text-brand-carbon mb-2 uppercase tracking-wide">
+                                    Calibración del Sistema de Frenos
+                                </h4>
+                                <p class="leading-relaxed">Revisión de pastillas de compuesto cerámico, rectificación técnica de discos de freno y sustitución de líquido hidráulico bajo especificaciones DOT 4.</p>
+                            </div>
+                            <div class="bg-brand-blancoFiel p-4 rounded-xl border border-brand-primario/5">
+                                <h4 class="font-outfit font-black text-xs text-brand-carbon mb-2 uppercase tracking-wide">
+                                    Escáner y Diagnóstico OBD-II
+                                </h4>
+                                <p class="leading-relaxed">Lectura de códigos de error de la ECU a través de consolas computarizadas avanzadas para la restauración y reprogramación de sensores.</p>
+                            </div>
+                            <div class="bg-brand-blancoFiel p-4 rounded-xl border border-brand-primario/5">
+                                <h4 class="font-outfit font-black text-xs text-brand-carbon mb-2 uppercase tracking-wide">
+                                    Ajuste de Tren Delantero
+                                </h4>
+                                <p class="leading-relaxed">Inspección de amortiguadores, terminales de dirección, tijeras y bujes de caucho de alta densidad para asegurar la estabilidad vial.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end pt-4">
+                        <button onclick="solicitarCitaServicio('Mantenimiento')" class="bg-gradient-to-r from-brand-primario to-brand-oscuro text-brand-blancoFiel font-bold text-xs uppercase tracking-wider py-4 px-8 rounded-xl shadow-lg hover:scale-102 transition-transform duration-300 flex items-center gap-2">
+                            <i class="fa-solid fa-clock"></i> Agendar Cita en Taller
+                        </button>
+                    </div>
+                </section>
+
+                <!-- ==================== SECCIÓN 4: MONTALLANTAS ==================== -->
+                <section id="vista-montallantas" class="vista-seccion hidden animate-fade-in space-y-8">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-brand-primario/10 pb-5">
+                        <div>
+                            <span class="text-brand-primario font-bold text-xs tracking-[3px] uppercase block mb-1">Cuidado de Neumáticos</span>
+                            <h2 class="font-outfit font-extrabold text-2xl sm:text-3xl text-brand-carbon">
+                                Montallantas de Alto Rendimiento
+                            </h2>
+                        </div>
+                    </div>
+                    
+                    <p class="text-brand-textoSuave text-sm leading-relaxed max-w-3xl">
+                        Disponemos de desmontadoras neumáticas de última generación y brazos asistidos especiales de perfil bajo. Garantizamos que el desmontaje no deje marcas ni rayones microscópicos en rines de aleación ligera o aluminio premium.
+                    </p>
+
+                    <div class="bg-gradient-to-br from-brand-grisMenu to-brand-cremaSecundario/40 border-l-4 border-brand-primario p-6 sm:p-8 rounded-r-2xl shadow-inner space-y-6">
+                        <h3 class="font-outfit font-bold text-lg text-brand-carbon flex items-center gap-2">
+                            <i class="fa-solid fa-shield-halved text-brand-primario"></i> Especificaciones de Nuestro Servicio:
+                        </h3>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs sm:text-sm text-brand-textoSuave">
+                            <div class="bg-brand-blancoFiel p-4 rounded-xl border border-brand-primario/5">
+                                <h4 class="font-outfit font-black text-xs text-brand-carbon mb-2 uppercase tracking-wide">
+                                    Desmontaje Neumático Asistido
+                                </h4>
+                                <p class="leading-relaxed">Brazo robótico que descalza la llanta de forma constante eliminando fuerzas brutas sobre la pestaña del rin de lujo de cualquier diámetro.</p>
+                            </div>
+                            <div class="bg-brand-blancoFiel p-4 rounded-xl border border-brand-primario/5">
+                                <h4 class="font-outfit font-black text-xs text-brand-carbon mb-2 uppercase tracking-wide">
+                                    Llenado Técnico con Nitrógeno
+                                </h4>
+                                <p class="leading-relaxed">La ausencia de humedad e impurezas del nitrógeno conserva la presión ideal por más tiempo, bajando la resistencia al avance y de calentamiento.</p>
+                            </div>
+                            <div class="bg-brand-blancoFiel p-4 rounded-xl border border-brand-primario/5">
+                                <h4 class="font-outfit font-black text-xs text-brand-carbon mb-2 uppercase tracking-wide">
+                                    Vulcanización Certificada
+                                </h4>
+                                <p class="leading-relaxed">Sustitución o sellado permanente de pinchazos mediante técnica de aplicación en caliente de resinas de caucho sintético vulcanizado.</p>
+                            </div>
+                            <div class="bg-brand-blancoFiel p-4 rounded-xl border border-brand-primario/5">
+                                <h4 class="font-outfit font-black text-xs text-brand-carbon mb-2 uppercase tracking-wide">
+                                    Catálogo de Compuestos Avanzados
+                                </h4>
+                                <p class="leading-relaxed">Comercialización directa de compuestos de alto kilometraje y máxima adherencia (Michelin, Bridgestone, Pirelli).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end pt-4">
+                        <button onclick="solicitarCitaServicio('Montallantas')" class="bg-gradient-to-r from-brand-primario to-brand-oscuro text-brand-blancoFiel font-bold text-xs uppercase tracking-wider py-4 px-8 rounded-xl shadow-lg hover:scale-102 transition-transform duration-300 flex items-center gap-2">
+                            <i class="fa-solid fa-clock"></i> Agendar Servicio de Llantas
+                        </button>
+                    </div>
+                </section>
+
+                <!-- ==================== SECCIÓN 5: ALINEACIÓN Y BALANCEO ==================== -->
+                <section id="vista-alineacion" class="vista-seccion hidden animate-fade-in space-y-8">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-brand-primario/10 pb-5">
+                        <div>
+                            <span class="text-brand-primario font-bold text-xs tracking-[3px] uppercase block mb-1">Geometría de Dirección</span>
+                            <h2 class="font-outfit font-extrabold text-2xl sm:text-3xl text-brand-carbon">
+                                Alineación Láser 3D y Balanceo
+                            </h2>
+                        </div>
+                    </div>
+                    
+                    <p class="text-brand-textoSuave text-sm leading-relaxed max-w-3xl">
+                        ¿Nota vibraciones en el volante a altas velocidades o el carro tiende a desplazarse hacia los lados? Restablecemos los ángulos originales definidos por el fabricante mediante calibraciones láser tridimensionales sobre cada eje.
+                    </p>
+
+                    <div class="bg-gradient-to-br from-brand-grisMenu to-brand-cremaSecundario/40 border-l-4 border-brand-primario p-6 sm:p-8 rounded-r-2xl shadow-inner space-y-6">
+                        <h3 class="font-outfit font-bold text-lg text-brand-carbon flex items-center gap-2">
+                            <i class="fa-solid fa-arrows-spin text-brand-primario animate-spin-slow"></i> Beneficios Inmediatos en Vía:
+                        </h3>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs sm:text-sm text-brand-textoSuave">
+                            <div class="bg-brand-blancoFiel p-4 rounded-xl border border-brand-primario/5">
+                                <h4 class="font-outfit font-black text-xs text-brand-carbon mb-2 uppercase tracking-wide">
+                                    Alineación Óptica Tridimensional
+                                </h4>
+                                <p class="leading-relaxed">Cámaras digitales de alta resolución leen reflectores posicionados en las ruedas para calcular la convergencia, divergencia, caída y avance.</p>
+                            </div>
+                            <div class="bg-brand-blancoFiel p-4 rounded-xl border border-brand-primario/5">
+                                <h4 class="font-outfit font-black text-xs text-brand-carbon mb-2 uppercase tracking-wide">
+                                    Balanceo Dinámico Digital
+                                </h4>
+                                <p class="leading-relaxed">Equilibradoras computarizadas indican la ubicación exacta de pequeñas contrapesas de plomo para eliminar vibraciones radiales en las ruedas.</p>
+                            </div>
+                            <div class="bg-brand-blancoFiel p-4 rounded-xl border border-brand-primario/5">
+                                <h4 class="font-outfit font-black text-xs text-brand-carbon mb-2 uppercase tracking-wide">
+                                    Desgaste Homogéneo de Banda
+                                </h4>
+                                <p class="leading-relaxed">Garantiza el correcto ángulo de pisada de la llanta con la vía, evitando el rápido desgaste en los hombros internos o externos de la banda.</p>
+                            </div>
+                            <div class="bg-brand-blancoFiel p-4 rounded-xl border border-brand-primario/5">
+                                <h4 class="font-outfit font-black text-xs text-brand-carbon mb-2 uppercase tracking-wide">
+                                    Optimización de Combustible
+                                </h4>
+                                <p class="leading-relaxed">Al eliminar la fricción excesiva provocada por llantas desalineadas (que se arrastran en lugar de rodar), el motor se esfuerza menos.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end pt-4">
+                        <button onclick="solicitarCitaServicio('Alineación y Balanceo')" class="bg-gradient-to-r from-brand-primario to-brand-oscuro text-brand-blancoFiel font-bold text-xs uppercase tracking-wider py-4 px-8 rounded-xl shadow-lg hover:scale-102 transition-transform duration-300 flex items-center gap-2">
+                            <i class="fa-solid fa-clock"></i> Solicitar Calibración 3D
+                        </button>
+                    </div>
+                </section>
+
+                <!-- ==================== SECCIÓN 6: CONTACTO ==================== -->
+                <section id="vista-contacto" class="vista-seccion hidden animate-fade-in space-y-8">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-brand-primario/10 pb-5">
+                        <div>
+                            <span class="text-brand-primario font-bold text-xs tracking-[3px] uppercase block mb-1">Contacto Corporativo</span>
+                            <h2 class="font-outfit font-extrabold text-2xl sm:text-3xl text-brand-carbon">
+                                Reservas & Atención al Cliente
+                            </h2>
+                        </div>
+                    </div>
+                    
+                    <p class="text-brand-textoSuave text-sm leading-relaxed max-w-3xl">
+                        Nuestra sucursal principal está ubicada en el corazón de El Poblado en Medellín, con canales abiertos los 365 días para garantizar un excelente servicio de recogida.
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+                        <!-- Información Física (Get in Touch) -->
+                        <div class="bg-brand-grisMenu border border-brand-primario/10 p-6 sm:p-8 rounded-2xl flex flex-col justify-between space-y-6">
+                            <div>
+                                <h3 class="font-outfit font-extrabold text-sm uppercase tracking-wider text-brand-carbon border-b border-brand-cremaSecundario pb-3 mb-4 flex items-center gap-2">
+                                    <i class="fa-solid fa-location-dot text-brand-primario"></i> Sucursal Medellín Principal
+                                </h3>
+                                
+                                <div class="space-y-4 text-xs sm:text-sm text-brand-textoSuave">
+                                    <div class="flex items-start gap-3">
+                                        <div class="text-brand-primario mt-0.5"><i class="fa-solid fa-map-location"></i></div>
+                                        <div>
+                                            <strong>Ubicación Oficial:</strong>
+                                            <p class="mt-1 text-brand-carbon font-semibold">Avenida El Poblado No. 10A-35<br>Medellín, Colombia</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <div class="text-brand-primario mt-0.5"><i class="fa-solid fa-phone-volume"></i></div>
+                                        <div>
+                                            <strong>Central Telefónica:</strong>
+                                            <p class="mt-1 text-brand-carbon font-semibold">+57 313 4240 399</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <div class="text-brand-primario mt-0.5"><i class="fa-solid fa-envelope-open"></i></div>
+                                        <div>
+                                            <strong>Correo Corporativo:</strong>
+                                            <p class="mt-1 text-brand-carbon font-semibold">reservas@rentadeautos_colombia.com</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Mapa Simulado con Estilo Premium -->
+                            <div class="rounded-xl overflow-hidden aspect-[16/9] border border-brand-primario/10 relative shadow-sm">
+                                <div class="absolute inset-0 bg-brand-cremaSecundario flex flex-col items-center justify-center p-4 text-center">
+                                    <i class="fa-solid fa-map-marked-alt text-brand-primario text-3xl mb-2"></i>
+                                    <span class="text-brand-carbon font-bold text-xs">Avenida El Poblado No. 10A-35</span>
+                                    <span class="text-[10px] text-brand-textoSuave mt-1">Ubicación GPS Certificada</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Formulario de Contacto Premium (Similar a la Plantilla de Editorial) -->
+                        <div class="bg-brand-blancoFiel border border-brand-primario/10 p-6 sm:p-8 rounded-2xl shadow-sm">
+                            <h3 class="font-outfit font-extrabold text-sm uppercase tracking-wider text-brand-carbon mb-5 flex items-center gap-2">
+                                <i class="fa-regular fa-paper-plane text-brand-primario"></i> Enviar Mensaje de Cotización
+                            </h3>
+                            
+                            <form onsubmit="simularMensaje(event)" class="space-y-4">
+                                <div>
+                                    <label class="block text-[10px] font-bold uppercase tracking-wider text-brand-textoSuave mb-1.5">Nombre Completo</label>
+                                    <input required type="text" placeholder="Ej. Juan Pérez" class="w-full bg-brand-grisMenu border border-brand-primario/10 rounded-lg p-3 text-xs focus:outline-none focus:border-brand-primario transition-colors font-semibold text-brand-carbon">
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-[10px] font-bold uppercase tracking-wider text-brand-textoSuave mb-1.5">Celular de Contacto</label>
+                                        <input required type="tel" placeholder="+57 300..." class="w-full bg-brand-grisMenu border border-brand-primario/10 rounded-lg p-3 text-xs focus:outline-none focus:border-brand-primario transition-colors font-semibold text-brand-carbon">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[10px] font-bold uppercase tracking-wider text-brand-textoSuave mb-1.5">Servicio Requerido</label>
+                                        <select id="select-servicio" class="w-full bg-brand-grisMenu border border-brand-primario/10 rounded-lg p-3 text-xs focus:outline-none focus:border-brand-primario transition-colors font-bold text-brand-carbon">
+                                            <option>Alquiler de Auto</option>
+                                            <option>Mantenimiento</option>
+                                            <option>Montallantas</option>
+                                            <option>Alineación y Balanceo</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] font-bold uppercase tracking-wider text-brand-textoSuave mb-1.5">Detalles o Vehículo de Interés</label>
+                                    <textarea id="mensaje-texto" required rows="3" placeholder="Me gustaría agendar o alquilar..." class="w-full bg-brand-grisMenu border border-brand-primario/10 rounded-lg p-3 text-xs focus:outline-none focus:border-brand-primario transition-colors resize-none font-semibold text-brand-carbon"></textarea>
+                                </div>
+                                <button type="submit" class="w-full bg-gradient-to-r from-brand-primario to-brand-oscuro text-brand-blancoFiel font-bold text-xs uppercase tracking-wider py-3 rounded-lg shadow-md transition-transform duration-300 hover:scale-[1.01] flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-paper-plane"></i> Enviar Solicitud de Reserva
+                                </button>
+                            </form>
+                            
+                            <div id="notificacion-exito" class="hidden mt-4 p-3 bg-green-50 text-green-800 text-xs text-center font-bold rounded-lg border border-green-200">
+                                <i class="fa-solid fa-circle-check text-green-600 mr-1"></i> ¡Reserva enviada con éxito! Un agente te llamará en breve.
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+
+        <!-- PIE DE PÁGINA (Footer al estilo Editorial) -->
+        <footer id="pie-pagina" class="text-center py-6 bg-brand-grisMenu border-t border-brand-primario/10 text-[10px] text-brand-textoSuave uppercase tracking-[2px] font-bold">
+            &copy; 2026 Karen Yubely Valbuena Céspedes - Diseño web con Adobe Dreamweaver - Ficha 3529727
+        </footer>
+    </div>
+
+    <!-- MODAL DE DETALLES Y ZOOM PARA AUTOS (Visor técnico premium) -->
+    <div id="capa-zoom" onclick="cerrarZoom()" class="fixed inset-0 bg-brand-carbon/60 backdrop-blur-premium z-[9999] hidden justify-center items-center p-4">
+        <div id="capa-zoom-contenido" onclick="event.stopPropagation()" class="bg-brand-blancoFiel p-6 sm:p-8 rounded-[24px] border border-brand-primario/20 shadow-2xl text-center max-w-[500px] w-full transform scale-95 transition-transform duration-300">
+            
+            <div id="zoom-img-container" class="w-full h-48 sm:h-56 bg-gradient-to-br from-brand-blancoFiel to-brand-cremaSecundario rounded-xl flex justify-center items-center border border-brand-primario/10 p-4">
+                <img id="zoom-imagen" src="" alt="Vehículo ampliado" class="max-w-full max-h-full object-contain drop-shadow-xl">
+            </div>
+            
+            <h2 id="zoom-titulo" class="font-outfit font-extrabold text-2xl text-brand-carbon mt-6 mb-1"></h2>
+            
+            <div class="bg-brand-grisMenu rounded-xl p-4 border border-brand-primario/5 mb-6 text-left text-xs space-y-2">
+                <div class="flex justify-between border-b border-brand-primario/5 pb-1.5">
+                    <span class="text-brand-textoSuave">Modelo Técnico:</span>
+                    <strong id="zoom-modelo" class="text-brand-carbon"></strong>
+                </div>
+                <div class="flex justify-between border-b border-brand-primario/5 pb-1.5">
+                    <span class="text-brand-textoSuave">Precio Promocional:</span>
+                    <strong id="zoom-tarifa" class="text-brand-primario"></strong>
+                </div>
+                <div class="flex justify-between pb-0.5">
+                    <span class="text-brand-textoSuave">Color de Carrocería:</span>
+                    <strong id="zoom-color" class="text-brand-carbon"></strong>
+                </div>
+            </div>
+            
+            <div class="flex gap-3 justify-center">
+                <button onclick="cerrarZoom()" class="bg-brand-cremaSecundario hover:bg-brand-cremaSecundario/80 text-brand-carbon font-extrabold text-xs uppercase tracking-wider py-3 px-6 rounded-lg transition-colors">
+                    Cerrar
+                </button>
+                <button onclick="solicitarReservaVehiculo()" class="bg-gradient-to-r from-brand-primario to-brand-oscuro text-brand-blancoFiel font-bold text-xs uppercase tracking-wider py-3 px-6 rounded-lg shadow hover:scale-103 transition-transform duration-300 flex items-center gap-2">
+                    <i class="fa-solid fa-calendar-days"></i> Reservar Ahora
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPT DE LOGICA INTERACTIVA (SPA, COLLAPSIBLE, MODAL) -->
+    <script>
+        // Control de Menú de Navegación Móvil
+        function toggleMenuMovil() {
+            const nav = document.getElementById('navegacion-principal');
+            const icono = document.getElementById('icono-menu-movil');
+            
+            if (nav.classList.contains('hidden')) {
+                nav.classList.remove('hidden');
+                nav.classList.add('flex');
+                icono.classList.remove('fa-bars');
+                icono.classList.add('fa-xmark');
+            } else {
+                nav.classList.remove('flex');
+                nav.classList.add('hidden');
+                icono.classList.remove('fa-xmark');
+                icono.classList.add('fa-bars');
+            }
+        }
+
+        // Sistema SPA de Navegación entre Secciones
+        function navegarA(idSeccion) {
+            // Ocultar todas las vistas
+            document.querySelectorAll('.vista-seccion').forEach(seccion => {
+                seccion.classList.add('hidden');
+            });
+            
+            // Mostrar la vista requerida
+            const vistaDestino = document.getElementById(`vista-${idSeccion}`);
+            if (vistaDestino) {
+                vistaDestino.classList.remove('hidden');
+            }
+            
+            // Restablecer estilos de botones de navegación normales
+            document.querySelectorAll('.menu-btn').forEach(btn => {
+                btn.classList.remove('bg-gradient-to-r', 'from-brand-primario', 'to-brand-oscuro', 'text-brand-blancoFiel', 'shadow-lg', 'shadow-brand-primario/25');
+                btn.classList.add('text-brand-textoSuave', 'hover:bg-brand-cremaSecundario/60', 'hover:text-brand-oscuro');
+                // Restaurar color del icono del boton
+                const bgIcono = btn.querySelector('.w-8');
+                if (bgIcono) {
+                    bgIcono.classList.remove('bg-brand-blancoFiel/15');
+                    bgIcono.classList.add('bg-brand-primario/5', 'text-brand-primario');
+                }
+            });
+            
+            // Tratamiento de vistas secundarias (Servicios técnicos)
+            if (['mantenimiento', 'montallantas', 'alineacion'].includes(idSeccion)) {
+                // Activar boton servicios principal
+                const btnServicios = document.getElementById('btn-servicios');
+                btnServicios.classList.add('bg-gradient-to-r', 'from-brand-primario', 'to-brand-oscuro', 'text-brand-blancoFiel');
+                btnServicios.classList.remove('text-brand-textoSuave');
+                const bgIconoServicio = btnServicios.querySelector('.w-8');
+                if (bgIconoServicio) {
+                    bgIconoServicio.classList.add('bg-brand-blancoFiel/15');
+                    bgIconoServicio.classList.remove('bg-brand-primario/5', 'text-brand-primario');
+                }
+
+                // Resaltar sub-botón activo
+                document.querySelectorAll('.sub-menu-btn').forEach(btn => {
+                    btn.classList.remove('text-brand-primario', 'translate-x-1', 'font-black');
+                    btn.classList.add('text-brand-textoSuave');
+                });
+                const subBtnActivo = document.getElementById(`btn-${idSeccion}`);
+                if (subBtnActivo) {
+                    subBtnActivo.classList.add('text-brand-primario', 'translate-x-1', 'font-black');
+                    subBtnActivo.classList.remove('text-brand-textoSuave');
+                }
+            } else {
+                // Activar boton de navegación principal seleccionado
+                const btnActivo = document.getElementById(`btn-${idSeccion}`);
+                if (btnActivo) {
+                    btnActivo.classList.remove('text-brand-textoSuave', 'hover:bg-brand-cremaSecundario/60', 'hover:text-brand-oscuro');
+                    btnActivo.classList.add('bg-gradient-to-r', 'from-brand-primario', 'to-brand-oscuro', 'text-brand-blancoFiel', 'shadow-lg', 'shadow-brand-primario/25');
+                    const bgIconoActivo = btnActivo.querySelector('.w-8');
+                    if (bgIconoActivo) {
+                        bgIconoActivo.classList.add('bg-brand-blancoFiel/15');
+                        bgIconoActivo.classList.remove('bg-brand-primario/5', 'text-brand-primario');
+                    }
+                }
+                
+                // Cerrar submenú de servicios al salir de este modulo
+                cerrarSubmenu();
+            }
+
+            // Cerrar menú móvil al seleccionar sección si está en móvil
+            if (window.innerWidth < 1024) {
+                const nav = document.getElementById('navegacion-principal');
+                const icono = document.getElementById('icono-menu-movil');
+                nav.classList.remove('flex');
+                nav.classList.add('hidden');
+                icono.classList.remove('fa-xmark');
+                icono.classList.add('fa-bars');
+            }
+            
+            // Scroll suave hacia arriba
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Gestión del Submenú Desplegable de Servicios (Opener estético)
+        function toggleSubmenu() {
+            const submenu = document.getElementById('submenu-servicios');
+            const flecha = document.getElementById('flecha-submenu');
+            const estaAbierto = submenu.classList.contains('opacity-100');
+
+            if (estaAbierto) {
+                cerrarSubmenu();
+            } else {
+                submenu.classList.remove('max-h-0', 'opacity-0');
+                submenu.classList.add('max-h-48', 'opacity-100', 'mt-1', 'pb-2');
+                flecha.classList.add('rotate-180');
+            }
+        }
+
+        function cerrarSubmenu() {
+            const submenu = document.getElementById('submenu-servicios');
+            const flecha = document.getElementById('flecha-submenu');
+            
+            submenu.classList.remove('max-h-48', 'opacity-100', 'mt-1', 'pb-2');
+            submenu.classList.add('max-h-0', 'opacity-0');
+            flecha.classList.remove('rotate-180');
+        }
+
+        // Sistema de Modal Zoom de los Vehículos
+        let vehiculoSeleccionado = '';
+        function abrirZoom(idTarjeta, urlImg, titulo, modelo, tarifa, color) {
+            vehiculoSeleccionado = titulo;
+            document.getElementById('zoom-imagen').src = urlImg;
+            document.getElementById('zoom-titulo').innerText = titulo;
+            document.getElementById('zoom-modelo').innerText = modelo;
+            document.getElementById('zoom-tarifa').innerText = tarifa + ' / Día';
+            document.getElementById('zoom-color').innerText = color;
+
+            const modal = document.getElementById('capa-zoom');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            
+            setTimeout(() => {
+                modal.firstElementChild.classList.remove('scale-95');
+                modal.firstElementChild.classList.add('scale-100');
+            }, 50);
+        }
+
+        function cerrarZoom() {
+            const modal = document.getElementById('capa-zoom');
+            modal.firstElementChild.classList.remove('scale-100');
+            modal.firstElementChild.classList.add('scale-95');
+            
+            setTimeout(() => {
+                modal.classList.remove('flex');
+                modal.classList.add('hidden');
+            }, 150);
+        }
+
+        // Reservar coche directamente desde el modal
+        function solicitarReservaVehiculo() {
+            cerrarZoom();
+            navegarA('contacto');
+            
+            const textarea = document.getElementById('mensaje-texto');
+            const select = document.getElementById('select-servicio');
+            if (select) {
+                select.value = 'Alquiler de Auto';
+            }
+            if (textarea) {
+                textarea.value = `Buen día, me gustaría agendar la entrega del vehículo: ${vehiculoSeleccionado}. Por favor confírmenme los requisitos para proceder de inmediato.`;
+                textarea.focus();
+            }
+        }
+
+        // Agendar citas desde los servicios directamente
+        function solicitarCitaServicio(nombreServicio) {
+            navegarA('contacto');
+            
+            const textarea = document.getElementById('mensaje-texto');
+            const select = document.getElementById('select-servicio');
+            if (select) {
+                select.value = nombreServicio;
+            }
+            if (textarea) {
+                textarea.value = `Buen día, solicito programar una cita para el servicio técnico de: ${nombreServicio}. Me gustaría conocer la disponibilidad de horarios en Medellín.`;
+                textarea.focus();
+            }
+        }
+
+        // Simulación de Envío de Formulario
+        function simularMensaje(event) {
+            event.preventDefault();
+            const notificacion = document.getElementById('notificacion-exito');
+            notificacion.classList.remove('hidden');
+            
+            // Limpieza del formulario
+            event.target.reset();
+            
+            // Ocultar notificación de éxito tras 5 segundos
+            setTimeout(() => {
+                notificacion.classList.add('hidden');
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
